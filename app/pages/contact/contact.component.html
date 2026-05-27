@@ -1,0 +1,45 @@
+<section class="page-section">
+  <div class="section-heading">
+    <p class="eyebrow">Contacto</p>
+    <h2>Registro de usuario interesado</h2>
+  </div>
+
+  <div class="contact-layout">
+    <aside class="contact-panel">
+      <h3>ConectaVerde</h3>
+      <p>
+        Este formulario permite que hogares, pequenos negocios o recolectores aliados
+        manifiesten su interes en participar en la plataforma de reciclaje urbano.
+      </p>
+      <p><strong>Correo:</strong> contacto&#64;conectaverde.com</p>
+      <p><strong>Ciudad:</strong> Bogota, Colombia</p>
+    </aside>
+
+    <form class="contact-form" (ngSubmit)="submitForm()" #contactForm="ngForm">
+      <label>
+        Nombre
+        <input type="text" name="nombre" [(ngModel)]="request.nombre" placeholder="Tu nombre" required>
+      </label>
+      <label>
+        Correo
+        <input type="email" name="correo" [(ngModel)]="request.correo" placeholder="correo@ejemplo.com" required>
+      </label>
+      <label>
+        Tipo de usuario
+        <select name="tipo" [(ngModel)]="request.tipo">
+          <option>Hogar</option>
+          <option>Negocio</option>
+          <option>Recolector</option>
+        </select>
+      </label>
+      <label>
+        Mensaje
+        <textarea name="mensaje" [(ngModel)]="request.mensaje" placeholder="Cuentanos que residuos deseas reciclar"></textarea>
+      </label>
+      <button class="btn btn-success btn-primary" type="submit" [disabled]="contactForm.invalid">
+        Enviar interes
+      </button>
+      <p *ngIf="sent">Solicitud registrada correctamente para revision academica.</p>
+    </form>
+  </div>
+</section>

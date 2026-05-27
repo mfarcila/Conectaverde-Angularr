@@ -1,0 +1,109 @@
+<section class="page-section hero-section" id="inicio">
+  <div class="hero-section__content">
+    <p class="eyebrow">Proyecto web frontend</p>
+    <h1>Reciclaje urbano mas facil para hogares y pequenos negocios</h1>
+    <p class="hero-section__lead">
+      ConectaVerde ayuda a ubicar puntos de reciclaje, programar recolecciones y consultar
+      recomendaciones para separar residuos aprovechables.
+    </p>
+    <div class="hero-section__actions">
+      <button class="btn btn-success btn-primary" type="button" (click)="scrollToSolution()">Ver solucion</button>
+      <a class="btn btn-outline-success btn-secondary" routerLink="/contacto">Contactar</a>
+    </div>
+  </div>
+  <div class="hero-section__visual" aria-label="Vista previa del servicio">
+    <div class="dashboard-preview">
+      <div class="dashboard-preview__header">
+        <span></span>
+        <strong>Panel de reciclaje</strong>
+      </div>
+      <div class="dashboard-preview__map">
+        <span class="pin pin--home">Casa</span>
+        <span class="pin pin--green">Punto verde</span>
+        <span class="pin pin--collector">Recolector</span>
+      </div>
+      <div class="route-list">
+        <span>Ruta sugerida: 1.8 km</span>
+        <span>Materiales aceptados: plastico, carton y vidrio</span>
+        <span>Disponibilidad: hoy de 2:00 p. m. a 5:00 p. m.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="section-heading">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Un flujo simple para convertir el reciclaje en un habito</h2>
+  </div>
+  <div class="steps-grid">
+    <article class="step-card" *ngFor="let step of steps; let i = index">
+      <span>{{ i + 1 }}</span>
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.description }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="page-section" id="problema">
+  <div class="section-heading">
+    <p class="eyebrow">Problema</p>
+    <h2>La separacion de residuos falla por falta de informacion clara</h2>
+  </div>
+  <div class="cards-grid">
+    <article class="info-card" *ngFor="let problem of problems">
+      <span class="info-card__icon">{{ problem.number }}</span>
+      <h3>{{ problem.title }}</h3>
+      <p>{{ problem.description }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="page-section" id="solucion">
+  <div class="section-heading">
+    <p class="eyebrow">Solucion</p>
+    <h2>Una plataforma sencilla para reciclar mejor</h2>
+  </div>
+  <div class="solution-layout">
+    <div class="feature-list">
+      <article class="feature-item" *ngFor="let service of services">
+        <div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      </article>
+    </div>
+    <aside class="materials-panel">
+      <h3>Materiales orientados</h3>
+      <div class="material-list">
+        <span *ngFor="let material of materials">{{ material }}</span>
+      </div>
+      <p>
+        La idea es que el usuario encuentre informacion rapida, reduzca errores al separar
+        residuos y pueda contactar aliados de recoleccion.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="page-section" id="impacto">
+  <div class="section-heading">
+    <p class="eyebrow">Impacto</p>
+    <h2>Alineado con consumo responsable y ciudades sostenibles</h2>
+  </div>
+  <div class="stats-grid">
+    <article class="stat-card" *ngFor="let impact of impacts">
+      <strong>{{ impact.label }}</strong>
+      <span>{{ impact.description }}</span>
+    </article>
+  </div>
+</section>
+
+<section class="page-section final-cta">
+  <div>
+    <p class="eyebrow">Contacto</p>
+    <h2>Quieres registrar un usuario interesado?</h2>
+    <p>La pagina de contacto permite capturar datos basicos para simular el registro en la plataforma.</p>
+  </div>
+  <a class="btn btn-success btn-primary" routerLink="/contacto">Ir a contacto</a>
+</section>
